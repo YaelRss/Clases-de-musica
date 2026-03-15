@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teoría | Academia Musical</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #52525b; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-800 font-sans antialiased flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-zinc-900 border-r border-zinc-800 flex flex-col justify-between h-full shadow-xl flex-shrink-0">
+        <div class="flex-1 overflow-y-auto">
+            <div class="p-6 border-b border-zinc-800">
+                <h1 class="text-white font-bold text-2xl tracking-wide">Academia<span class="text-zinc-400 font-light">Musical</span></h1>
+            </div>
+            
+            <nav class="p-4 space-y-2 text-sm font-medium text-zinc-400">
+                <a href="index.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Inicio</a>
+                <a href="teoria.html" class="nav-link block px-4 py-3 rounded-r-lg transition-all border-l-4 border-white bg-zinc-800 text-white">Teoría</a>
+                <a href="conceptos.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Conceptos Básicos</a>
+                <a href="guitarra.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Guitarra</a>
+                <a href="bateria.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Batería</a>
+                <a href="bajo.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Bajo</a>
+                <a href="piano.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Piano</a>
+                <a href="ejercicios.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Ejercicios de Prueba</a>
+            </nav>
+        </div>
+        
+        <div class="p-4 border-t border-zinc-800 flex flex-col gap-4">
+            <a href="tareas.html" class="block px-4 py-3 bg-white text-zinc-900 rounded-lg text-center font-bold hover:bg-zinc-200 transition-all shadow-md">Mis Tareas</a>
+            <div class="text-center text-xs text-zinc-500 pt-2">
+                <p>&copy; 2026 Academia Musical.</p>
+                <p>Desarrollado por <span class="font-semibold text-zinc-300">rss developer</span></p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 h-full overflow-y-auto p-10 scroll-smooth">
+        <div class="max-w-4xl mx-auto pb-20">
+            <h2 class="text-3xl font-bold text-zinc-900 border-b-2 border-zinc-200 pb-2 mb-6">Teoría Musical</h2>
+            <p class="text-zinc-600 mb-8">Comprende el lenguaje de la música para que puedas escribir y leer tus propias ideas.</p>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-zinc-100 mb-6">
+                <h3 class="text-xl font-semibold mb-3 text-zinc-900">Lectura de Notas (Clave de Sol y Fa)</h3>
+                <p class="text-zinc-600 mb-4 text-sm">Aprender a leer el pentagrama es el primer paso. En este video repasaremos cómo identificar cada nota rápidamente.</p>
+                <div class="aspect-video bg-zinc-200 rounded-lg overflow-hidden">
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video de Teoría" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-zinc-100">
+                <h3 class="text-xl font-semibold mb-3 text-zinc-900">Valor de las Figuras Musicales</h3>
+                <p class="text-zinc-600 text-sm">Redondas (4 tiempos), Blancas (2 tiempos), Negras (1 tiempo) y Corcheas (1/2 tiempo). Estudia esta tabla para los ejercicios de ritmo que verás en tu instrumento.</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

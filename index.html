@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Academia Musical</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #52525b; border-radius: 4px; }
+        /* Suavizar la transición de la barra lateral */
+        #sidebar { transition: transform 0.3s ease-in-out; }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-800 font-sans antialiased flex flex-col md:flex-row h-screen overflow-hidden">
+
+    <header class="md:hidden bg-zinc-900 text-white p-4 flex justify-between items-center sticky top-0 z-50 shadow-md">
+        <h1 class="font-bold text-xl tracking-wide">Academia<span class="text-zinc-400 font-light">Musical</span></h1>
+        <button onclick="toggleMenu()" class="p-2 bg-zinc-800 rounded-md focus:outline-none">
+            <span id="menuIcon" class="text-2xl">☰</span>
+        </button>
+    </header>
+
+    <div id="overlay" onclick="toggleMenu()" class="fixed inset-0 bg-black/50 z-40 hidden md:hidden"></div>
+
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-zinc-900 border-r border-zinc-800 flex flex-col justify-between h-full shadow-xl flex-shrink-0 -translate-x-full md:translate-x-0 md:static">
+        <div class="flex-1 overflow-y-auto">
+            <div class="p-6 border-b border-zinc-800 flex justify-between items-center">
+                <h1 class="text-white font-bold text-2xl tracking-wide">Academia<span class="text-zinc-400 font-light">Musical</span></h1>
+                <button onclick="toggleMenu()" class="md:hidden text-zinc-400 text-2xl">&times;</button>
+            </div>
+            
+            <nav class="p-4 space-y-2 text-sm font-medium text-zinc-400">
+                <a href="index.html" class="block px-4 py-3 rounded-r-lg border-l-4 border-white bg-zinc-800 text-white">Inicio</a>
+                <a href="teoria.html" class="block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Teoría</a>
+                <a href="conceptos.html" class="block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Conceptos Básicos</a>
+                <a href="guitarra.html" class="block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Guitarra</a>
+                <a href="bateria.html" class="block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Batería</a>
+                <a href="bajo.html" class="block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Bajo</a>
+                <a href="piano.html" class="block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Piano</a>
+                <a href="ejercicios.html" class="block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Ejercicios de Prueba</a>
+            </nav>
+        </div>
+        
+        <div class="p-4 border-t border-zinc-800 flex flex-col gap-4">
+            <a href="tareas.html" class="block px-4 py-3 bg-white text-zinc-900 rounded-lg text-center font-bold hover:bg-zinc-200 transition-all shadow-md">
+                Mis Tareas
+            </a>
+            <div class="text-center text-xs text-zinc-500 pt-2">
+                <p>&copy; 2026 Academia Musical.</p>
+                <p>Desarrollado por <span class="font-semibold text-zinc-300">rss developer</span></p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 h-full overflow-y-auto p-6 md:p-10">
+        <div class="max-w-4xl mx-auto space-y-8 pb-20">
+            <section class="bg-white rounded-2xl shadow-sm border border-zinc-200 p-6 md:p-10 text-center">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-zinc-900 mb-4">Bienvenido a tu Espacio Musical</h2>
+                <p class="text-base md:text-lg text-zinc-600 mb-8 max-w-2xl mx-auto">
+                    Plataforma oficial para los alumnos de la academia. Aquí encontrarás videos de práctica y guías digitales[cite: 1].
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left text-sm md:text-base">
+                    <div class="bg-zinc-50 p-6 rounded-xl border border-zinc-100">
+                        <h3 class="font-bold text-zinc-900 mb-2">📹 Videos</h3>
+                        <p class="text-zinc-600">Demostraciones para batería, guitarra, bajo y piano[cite: 1].</p>
+                    </div>
+                    <div class="bg-zinc-50 p-6 rounded-xl border border-zinc-100">
+                        <h3 class="font-bold text-zinc-900 mb-2">📚 Guías</h3>
+                        <p class="text-zinc-600">Material de teoría y conceptos básicos[cite: 1].</p>
+                    </div>
+                    <div class="bg-zinc-50 p-6 rounded-xl border border-zinc-100">
+                        <h3 class="font-bold text-zinc-900 mb-2">🎯 Tareas</h3>
+                        <p class="text-zinc-600">Consulta tu asignación semanal en el portal.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            const menuIcon = document.getElementById('menuIcon');
+
+            // Alternar la clase que mueve la barra hacia afuera o adentro
+            sidebar.classList.toggle('-translate-x-full');
+            // Mostrar u ocultar la capa oscura del fondo
+            overlay.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>

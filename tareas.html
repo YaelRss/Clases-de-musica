@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Tareas | Academia Musical</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #52525b; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-800 font-sans antialiased flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-zinc-900 border-r border-zinc-800 flex flex-col justify-between h-full shadow-xl flex-shrink-0">
+        <div class="flex-1 overflow-y-auto">
+            <div class="p-6 border-b border-zinc-800">
+                <h1 class="text-white font-bold text-2xl tracking-wide">Academia<span class="text-zinc-400 font-light">Musical</span></h1>
+            </div>
+            
+            <nav class="p-4 space-y-2 text-sm font-medium text-zinc-400">
+                <a href="index.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Inicio</a>
+                <a href="teoria.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Teoría</a>
+                <a href="conceptos.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Conceptos Básicos</a>
+                <a href="guitarra.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Guitarra</a>
+                <a href="bateria.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Batería</a>
+                <a href="bajo.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Bajo</a>
+                <a href="piano.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Piano</a>
+                <a href="ejercicios.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Ejercicios de Prueba</a>
+            </nav>
+        </div>
+        
+        <div class="p-4 border-t border-zinc-800 flex flex-col gap-4">
+            <a href="tareas.html" class="block px-4 py-3 bg-white text-zinc-900 rounded-lg text-center font-bold shadow-md ring-2 ring-zinc-400 cursor-default">
+                Mis Tareas
+            </a>
+            <div class="text-center text-xs text-zinc-500 pt-2">
+                <p>&copy; 2026 Academia Musical.</p>
+                <p>Desarrollado por <span class="font-semibold text-zinc-300">rss developer</span></p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 h-full overflow-y-auto p-10 scroll-smooth flex items-center justify-center">
+        <div class="w-full max-w-lg pb-20">
+            <section class="bg-white rounded-2xl shadow-lg border border-zinc-200 p-8 md:p-10 text-center">
+                <h2 class="text-3xl font-extrabold text-zinc-900 mb-3 tracking-tight">Portal de Tareas</h2>
+                <p class="text-zinc-500 mb-8">Ingresa el nombre del alumno para consultar el material de práctica asignado.</p>
+                
+                <div class="flex flex-col gap-4">
+                    <input type="text" id="nombreAlumno" placeholder="Ej. Luis, Esteban, Samuel..." class="w-full px-4 py-3 bg-zinc-50 border border-zinc-200 rounded-lg text-zinc-800 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-800 focus:border-transparent transition-all duration-200 text-center text-lg">
+                    <button onclick="buscarTarea()" class="bg-zinc-900 hover:bg-zinc-800 text-white font-medium py-3 px-6 rounded-lg transition-all duration-200 shadow-sm w-full tracking-wide">
+                        Consultar Asignación
+                    </button>
+                </div>
+
+                <div id="resultadoTarea" class="mt-8 p-6 bg-zinc-50 rounded-xl hidden text-left border border-zinc-200 transition-all duration-300 shadow-inner">
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Base de datos simulada
+        // OJO: Claves en minúsculas para que coincidan con la búsqueda
+        const tareasAlumnos = {
+            "luis": {
+                asignacion: "Practicar el ritmo de Rock en 4/4 usando metrónomo a 60 bpm e ir subiendo hasta los 160 bpm.",
+                seccion: "Batería",
+                link: "bateria.html" 
+            },
+            "esteban": {
+                asignacion: "Repasar el ritmo base de Rock en 4/4 usando metrónomo a 60 bpm.",
+                seccion: "Batería",
+                link: "bateria.html"
+            },
+            "samuel": {
+                asignacion: "Estudiar la clave de Sol en el pentagrama y resolver el cuestionario.",
+                seccion: "Teoría", // Asumí que si estudia pentagrama, es Teoría
+                link: "teoria.html"
+            },
+            "abril": {
+                asignacion: "Estudiar la clave de Sol en el pentagrama y resolver el cuestionario.",
+                seccion: "Teoría",
+                link: "teoria.html"
+            }
+        };
+
+        // Función de búsqueda
+        function buscarTarea() {
+            let nombre = document.getElementById("nombreAlumno").value.trim().toLowerCase();
+            let cajaResultado = document.getElementById("resultadoTarea");
+
+            if(nombre === "") {
+                cajaResultado.innerHTML = "<p class='text-red-500 font-medium text-center'>Por favor, escribe un nombre.</p>";
+                cajaResultado.classList.remove("hidden");
+                return;
+            }
+
+            let tareaEncontrada = tareasAlumnos[nombre];
+
+            if(tareaEncontrada) {
+                cajaResultado.innerHTML = `
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-zinc-200 rounded-full flex items-center justify-center text-zinc-600 font-bold text-lg">
+                            ${nombre.charAt(0).toUpperCase()}
+                        </div>
+                        <h3 class="text-xl font-bold text-zinc-900">Hola, ${nombre.charAt(0).toUpperCase() + nombre.slice(1)}</h3>
+                    </div>
+                    <p class="text-zinc-700 leading-relaxed mb-5"><strong>Tu asignación:</strong> <br>${tareaEncontrada.asignacion}</p>
+                    <a href="${tareaEncontrada.link}" class="block w-full text-center bg-zinc-900 text-white px-4 py-3 rounded-lg hover:bg-zinc-700 font-semibold transition shadow-md">
+                        Ir a la sección de ${tareaEncontrada.seccion} &rarr;
+                    </a>
+                `;
+            } else {
+                cajaResultado.innerHTML = `
+                    <div class="text-center text-zinc-600">
+                        <p class="text-3xl mb-2">🤔</p>
+                        <p>No se encontraron tareas asignadas para <strong>${nombre}</strong> esta semana.</p>
+                    </div>
+                `;
+            }
+            
+            cajaResultado.classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>

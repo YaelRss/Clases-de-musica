@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batería | Academia Musical</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #52525b; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-800 font-sans antialiased flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-zinc-900 border-r border-zinc-800 flex flex-col justify-between h-full shadow-xl flex-shrink-0">
+        <div class="flex-1 overflow-y-auto">
+            <div class="p-6 border-b border-zinc-800">
+                <h1 class="text-white font-bold text-2xl tracking-wide">Academia<span class="text-zinc-400 font-light">Musical</span></h1>
+            </div>
+            
+            <nav class="p-4 space-y-2 text-sm font-medium text-zinc-400">
+                <a href="index.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Inicio</a>
+                <a href="teoria.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Teoría</a>
+                <a href="conceptos.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Conceptos Básicos</a>
+                <a href="guitarra.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Guitarra</a>
+                <a href="bateria.html" class="nav-link block px-4 py-3 rounded-r-lg transition-all border-l-4 border-white bg-zinc-800 text-white">Batería</a>
+                <a href="bajo.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Bajo</a>
+                <a href="piano.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Piano</a>
+                <a href="ejercicios.html" class="nav-link block px-4 py-3 rounded-r-lg hover:bg-zinc-800 hover:text-white transition-all border-l-4 border-transparent">Ejercicios de Prueba</a>
+            </nav>
+        </div>
+        
+        <div class="p-4 border-t border-zinc-800 flex flex-col gap-4">
+            <a href="tareas.html" class="block px-4 py-3 bg-white text-zinc-900 rounded-lg text-center font-bold hover:bg-zinc-200 transition-all shadow-md">Mis Tareas</a>
+            <div class="text-center text-xs text-zinc-500 pt-2">
+                <p>&copy; 2026 Academia Musical.</p>
+                <p>Desarrollado por <span class="font-semibold text-zinc-300">rss developer</span></p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="flex-1 h-full overflow-y-auto p-10 scroll-smooth">
+        <div class="max-w-4xl mx-auto pb-20">
+            <h2 class="text-3xl font-bold text-zinc-900 border-b-2 border-zinc-200 pb-2 mb-6">Prácticas de Batería</h2>
+            <p class="text-zinc-600 mb-8">Desarrolla tu tempo, independencia y técnica. Recuerda siempre practicar con metrónomo.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-zinc-100 flex flex-col">
+                    <h3 class="text-lg font-semibold text-zinc-900 mb-2">Ritmo Base de Rock (4/4)</h3>
+                    <p class="text-zinc-600 text-sm mb-4 flex-1">Coordinación fundamental: Bombo en tiempos 1 y 3, Tarola en 2 y 4. Contratiempo constante en corcheas.</p>
+                    <div class="aspect-video bg-zinc-200 rounded-lg overflow-hidden mt-auto">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Ritmo Base Rock" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-zinc-100 flex flex-col">
+                    <h3 class="text-lg font-semibold text-zinc-900 mb-2">Rudimentos: El Paradiddle</h3>
+                    <p class="text-zinc-600 text-sm mb-4 flex-1">Ejercicio esencial para las manos (D-I-D-D / I-D-I-I). Practícalo en la tarola de 60 a 120 bpm.</p>
+                    <div class="aspect-video bg-zinc-200 rounded-lg overflow-hidden mt-auto">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Paradiddle" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-zinc-100 md:col-span-2">
+                    <h3 class="text-lg font-semibold text-zinc-900 mb-2">Independencia de Bombo</h3>
+                    <p class="text-zinc-600 text-sm mb-4">Mantén el patrón de rock estándar en las manos mientras desplazas los golpes del bombo a contratiempo.</p>
+                    <div class="aspect-video bg-zinc-200 rounded-lg overflow-hidden md:h-80">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Independencia" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
